@@ -251,12 +251,40 @@ function QuickfixGoToFile()
     :exe "call cursor(" . line . "," . column . ")"
 endfunction
 
+
 augroup quickfix
     au!
     autocmd BufWinEnter quickfix nnoremap gf :call QuickfixGoToFile()<cr>
     autocmd BufWinEnter quickfix nnoremap gF :call QuickfixGoToFile()<cr>
 
     autocmd BufWinEnter quickfix nnoremap <buffer> q :silent! cclose<cr>
+augroup end
+
+function! CloseTerminals()
+    let buf_list = range(1, bufnr("$"))
+
+    let term_buf_list = filter(buf_list, {i, val -> match(bufname(val), "term:") == 0})
+
+    if len(term_buf_list) > 0
+        let buffers = join(term_buf_list, ' ')
+
+        for t in term_buf_list
+            call nvim_buf_delete(t, {'force' : 1, 'unload': 0})
+        endfor
+    endif
+
+    " TODO Solução absolutamente estúpida dado que o neovim não fecha a janela após fechar os buffers.
+    "  Não entendi que porque caralhos alados esta bosta não funciona, então meti esta merda de código
+    "  porque é o único jeito que ele faz o que deveria fazer.
+    "  Eu pesquisei por bastante tempo, e estou bastante puto no momento. Gostaria muito que houvesse
+    "  uma solução menos idiota e estúpida.
+    exe "qa"
+
+endfunction
+
+augroup close
+    au!
+    autocmd ExitPre * call CloseTerminals()
 augroup end
 
 " ----------------------------------------------------------------------------------
