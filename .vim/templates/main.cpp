@@ -7,6 +7,9 @@
 #define static_global static
 #define static_local static
 
+#define in
+#define out
+
 using byte  = std::uint8_t;
 using i16   = std::int16_t;
 using u16   = std::uint16_t;
@@ -24,11 +27,26 @@ using f64 = double;
 #define STR(str) STR_(str)
 #define COUNT_X_MACRO(...)  +1
 
+#define BINARY(num) 0b ## num
+#define OCTAL(num)  0  ## num
+#define HEX(num)    0x ## num
+
+#if ALL_WARNINGS
+    #define USED(var)
+    #define STATIC_TODO(msg) static_assert(false, msg)
+#else
+    #define USED(var) (void)var
+    #define STATIC_TODO(msg)
+#endif // #if ALL_WARNINGS
+
 #define LOG(fmt, ...) std::printf("%s:%d: (%s) " fmt "\n", __FILE__, __LINE__, __PRETTY_FUNCTION__, ##__VA_ARGS__)
 #define DEBUG(fmt, cond) LOG(STR(cond) ": " fmt, cond)
-
 #define ASSERT(...) do { if(!(__VA_ARGS__)) { LOG("A asserção \'" STR(__VA_ARGS__) "\' falhou"); std::exit(-1); } } while(0)
 
+#define ENUM_ELEMENT(name) name,
+#define ENUM_CASE_STR(name) break; case name: return STR(name);
+
+#define defer(...) auto _ = make_defer([&] { __VA_ARGS__; });
 
 #define EMBED_SOURCE_FILE(c_name, f_name)          \
 asm(".section .rodata;"                            \
@@ -53,12 +71,37 @@ namespace source {                                 \
 #define SOURCE_FILE_CONTENT_SIZE_LIST(c_name, f_name)  source:: c_name ## _file_size,
 
 
-#error "Especificar o restante dos arquivos de código fonte"
+#warning "Especificar o restante dos arquivos de código fonte"
 
 #define SOURCE_FILES(X) X(main, __FILE__)
 
-SOURCE_FILES(EMBED_SOURCE_FILE_LIST)
+SOURCE_FILES(EMBED_SOURCE_FILE_LIST);
 
+template <typename T>
+static auto make_defer(const T & func) -> auto
+{
+    struct Defer
+    {
+        T func_;
+
+        Defer(const T & func) : func_{func} {}
+
+        Defer(const Defer &  func) = delete;
+        Defer(      Defer && func) = delete;
+        Defer operator=(const Defer &  func) = delete;
+        Defer operator=(      Defer && func) = delete;
+
+        ~Defer() { func_(); }
+    };
+
+    return Defer {func};
+}
+
+template <typename T, i32 N>
+internal consteval auto static_array_size(const T (&)[N]) { return N; }
+
+template <i32 N>
+internal consteval auto static_string_size(const char (&)[N]) { return N-1; }
 
 internal auto unpack_source_code() -> void
 {
