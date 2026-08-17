@@ -61,7 +61,7 @@ set softtabstop=4
 set tabstop=4
 
 " Tamanho da linha para formatação de parágrafos
-set textwidth=70
+set textwidth=80
 
 " Open tabs on the right
 set splitright
@@ -153,7 +153,7 @@ augroup cpp
     au FileType cpp imap <F12> =nullptr)<c-o>F=
     au FileType cpp nmap <F12> a=nullptr)<c-o>F=
 
-    au FileType cpp syn keyword cppStorageClass internal static_global static_local defer in out
+    au FileType cpp syn keyword cppStorageClass internal static_global static_local defer in_param out_param
     au FileType cpp syn keyword cTodo NOTE PERF
 augroup end
 
@@ -260,32 +260,32 @@ augroup quickfix
     autocmd BufWinEnter quickfix nnoremap <buffer> q :silent! cclose<cr>
 augroup end
 
-function! CloseTerminals()
-    let buf_list = range(1, bufnr("$"))
-
-    let term_buf_list = filter(buf_list, {i, val -> match(bufname(val), "term:") == 0})
-
-    if len(term_buf_list) > 0
-        let buffers = join(term_buf_list, ' ')
-
-        for t in term_buf_list
-            call nvim_buf_delete(t, {'force' : 1, 'unload': 0})
-        endfor
-    endif
-
-    " TODO Solução absolutamente estúpida dado que o neovim não fecha a janela após fechar os buffers.
-    "  Não entendi que porque caralhos alados esta bosta não funciona, então meti esta merda de código
-    "  porque é o único jeito que ele faz o que deveria fazer.
-    "  Eu pesquisei por bastante tempo, e estou bastante puto no momento. Gostaria muito que houvesse
-    "  uma solução menos idiota e estúpida.
-    exe "qa"
-
-endfunction
-
-augroup close
-    au!
-    autocmd ExitPre * call CloseTerminals()
-augroup end
+" function! CloseTerminals()
+"     let buf_list = range(1, bufnr("$"))
+"
+"     let term_buf_list = filter(buf_list, {i, val -> match(bufname(val), "term:") == 0})
+"
+"     if len(term_buf_list) > 0
+"         let buffers = join(term_buf_list, ' ')
+"
+"         for t in term_buf_list
+"             call nvim_buf_delete(t, {'force' : 1, 'unload': 0})
+"         endfor
+"     endif
+"
+"     " TODO Solução absolutamente estúpida dado que o neovim não fecha a janela após fechar os buffers.
+"     "  Não entendi que porque caralhos alados esta bosta não funciona, então meti esta merda de código
+"     "  porque é o único jeito que ele faz o que deveria fazer.
+"     "  Eu pesquisei por bastante tempo, e estou bastante puto no momento. Gostaria muito que houvesse
+"     "  uma solução menos idiota e estúpida.
+"     exe "qa"
+"
+" endfunction
+"
+" augroup close
+"     au!
+"     autocmd ExitPre * call CloseTerminals()
+" augroup end
 
 " ----------------------------------------------------------------------------------
 " Goyo
