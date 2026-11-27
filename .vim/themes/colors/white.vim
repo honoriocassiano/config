@@ -14,8 +14,10 @@ let g:colors_name="white"
 let s:basew="#ffffff"
 " let s:basew="#fbfbfb"
 " let s:basew="#d4d4d4"
-let s:baseb="#000000"
-" let s:baseb="#63788b"
+" let s:baseb="#000000"
+let s:baseb="#63788b"
+" let s:baseb="#306185"
+
 " let s:baseb="#424949"
 let s:baseg="#c3c3c3"
 " let s:baser="#c678dd"
@@ -100,12 +102,17 @@ exe 'hi TabChar guifg='s:fg' guibg='s:warning
 exe 'hi TrailingSpaceChar guifg='s:fg' guibg='s:wa
 
 " C/C++ Highlight
+exe 'hi cStorageClass guifg='s:type
 exe 'hi cInclude guifg='s:keyword' gui=NONE'
 exe 'hi cIncluded guifg='s:keyword' gui=NONE'
-exe 'hi cType guifg='s:keyword
+exe 'hi cType guifg='s:keyword 'gui=bold'
+" exe 'hi cppType guifg='s:type
 exe 'hi cCppOutWrapper guifg='s:keyword' gui=NONE'
 exe 'hi cStorageClass guifg='s:keyword' gui=bold'
 exe 'hi cppStorageClass guifg='s:keyword' gui=bold'
+
+exe 'hi link cppType cType'
+exe 'hi link cppStructure cType'
 
 " Python Highlighting
 exe 'hi pythonBuiltinFunc guifg='s:builtin
