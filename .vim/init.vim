@@ -321,6 +321,8 @@ map <Space> <Leader>
 nnoremap \ ^
 vnoremap \ ^
 
+nnoremap <Leader>r :%s/\<<C-r><C-w>\>//g<Left><Left>
+
 nnoremap <Leader>f gqq
 vnoremap <Leader>f gq
 
