@@ -9,7 +9,7 @@ syntax reset
 endif
 
 set t_Co=256
-let g:colors_name="white"
+let g:colors_name="black2"
 
 let s:basew="#000000"
 " let s:basew="#ffffff"
@@ -30,6 +30,8 @@ let s:baseb="#23DBE2"
 " let s:baser="#141A3E"
 let s:baser="#23DBE2"
 " let s:baser="#e74c3c"
+
+let s:baseg="#c3c3c3"
 
 " Define reusable colorvariables.
 let s:bg=s:basew
@@ -82,7 +84,7 @@ exe 'hi DiffChange  guibg=#5b76ef guifg=#ffffff'
 exe 'hi DiffText guifg=#ffffff guibg=#ff0000 gui=bold'
 exe 'hi TabChar guifg='s:warning' guibg='s:bg' gui=bold'
 exe 'hi ErrorMsg guifg='s:warning' guibg='s:bg' gui=bold'
-exe 'hi WarningMsg guifg='s:fg' guibg='s:warning2
+exe 'hi WarningMsg guifg='s:bg' guibg='s:warning2
 exe 'hi Float guifg='s:const
 exe 'hi Function guifg='s:func
 exe 'hi Identifier guifg='s:type
@@ -93,7 +95,7 @@ exe 'hi Number guifg='s:const
 exe 'hi Operator guifg='s:keyword
 exe 'hi PreProc guifg='s:keyword
 exe 'hi Special guifg='s:fg
-exe 'hi SpecialKey guifg='s:fg' guibg='s:warning
+exe 'hi SpecialKey guifg='s:bg' guibg='s:warning
 exe 'hi Statement guifg='s:keyword
 exe 'hi StorageClass guifg='s:type'  gui=italic'
 exe 'hi String guifg='s:str
@@ -112,7 +114,7 @@ exe 'hi cInclude guifg='s:keyword' gui=NONE'
 exe 'hi cIncluded guifg='s:keyword' gui=NONE'
 exe 'hi cType guifg='s:keyword 'gui=bold'
 " exe 'hi cppType guifg='s:type
-exe 'hi cCppOutWrapper guifg='s:kayword' gui=NONE'
+exe 'hi cCppOutWrapper guifg='s:keyword' gui=NONE'
 exe 'hi cStorageClass guifg='s:keyword' gui=bold'
 exe 'hi cppStorageClass guifg='s:keyword' gui=bold'
 
