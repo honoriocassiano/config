@@ -8,6 +8,8 @@ if exists("syntax on")
 syntax reset
 endif
 
+set background=dark
+
 set t_Co=256
 let g:colors_name="black2"
 
