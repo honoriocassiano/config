@@ -11,7 +11,7 @@ endif
 set background=dark
 
 set t_Co=256
-let g:colors_name="black2"
+let g:colors_name="black"
 
 let s:black="#000000"
 let s:blue="#23dbe2"
